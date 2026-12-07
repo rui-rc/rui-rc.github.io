@@ -34,7 +34,10 @@ export function AboutView() {
             <h2 className="about-subhead">核验记录</h2>
             {aboutData.credentials.map((cred) => (
               <div key={cred.label} className="cred-row">
-                <div className="cred-val tabular">{cred.value}</div>
+                <div className="cred-badge tabular">
+                  <span className="cred-dot" aria-hidden="true" />
+                  <span>{cred.tag}</span>
+                </div>
                 <div>
                   <div className="cred-label">{cred.label}</div>
                   <div className="cred-note">{cred.note}</div>
@@ -60,7 +63,7 @@ export function AboutView() {
 
       <section>
         <div className="container contact-strip">
-          <div className="mono" style={{ fontSize: '13px', color: 'var(--ivory-secondary)' }}>
+          <div className="mono" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-secondary)' }}>
             GITHUB &amp; CURRICULUM VITAE
           </div>
 

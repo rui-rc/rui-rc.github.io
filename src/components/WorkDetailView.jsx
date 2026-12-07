@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { archiveWorks } from '../data/archive'
 import { ConceptualBoundaryDiagram } from './EditorialDiagrams'
 
@@ -7,6 +7,11 @@ export function WorkDetailView({ workId }) {
   const work = index >= 0 ? archiveWorks[index] : archiveWorks[0]
   const prev = index > 0 ? archiveWorks[index - 1] : null
   const next = index >= 0 && index < archiveWorks.length - 1 ? archiveWorks[index + 1] : null
+  const [openIdx, setOpenIdx] = useState(null)
+
+  const toggleDeepDive = (idx) => {
+    setOpenIdx((cur) => (cur === idx ? null : idx))
+  }
 
   return (
     <main className="page-enter">
@@ -25,6 +30,17 @@ export function WorkDetailView({ workId }) {
 
           <h1 className="dossier-title">{work.title}</h1>
           <p className="dossier-lead">{work.summary}</p>
+
+          {work.outcomes && (
+            <div className="outcomes-strip">
+              {work.outcomes.map((item) => (
+                <div key={item.label} className="outcome-item">
+                  <span className="outcome-label">{item.label}</span>
+                  <span className="outcome-value">{item.value}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -45,13 +61,48 @@ export function WorkDetailView({ workId }) {
                 <article
                   key={p.step}
                   className="pillar-cell reveal-up"
-                  style={{ '--delay': `${idx * 80}ms` }}
+                  style={{ '--delay': `${idx * 70}ms` }}
                 >
                   <div className="pillar-step">{p.step}</div>
                   <h2 className="pillar-heading">{p.heading}</h2>
                   <p className="pillar-detail">{p.detail}</p>
                 </article>
               ))}
+            </div>
+          )}
+
+          {work.deepDives && work.deepDives.length > 0 && (
+            <div className="deep-section">
+              <div className="deep-header">
+                <h2 className="deep-heading">设计思路与实现考量</h2>
+                <span className="deep-hint">点击展开细节</span>
+              </div>
+              <div className="deep-list">
+                {work.deepDives.map((item, idx) => {
+                  const isOpen = openIdx === idx
+                  return (
+                    <div key={item.title} className={`deep-item${isOpen ? ' is-open' : ''}`}>
+                      <button
+                        type="button"
+                        className="deep-trigger"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleDeepDive(idx)}
+                      >
+                        <span className="deep-index tabular">0{idx + 1}</span>
+                        <span className="deep-title">{item.title}</span>
+                        <span className="deep-plus" aria-hidden="true">
+                          +
+                        </span>
+                      </button>
+                      <div className="deep-panel">
+                        <div className="deep-panel-inner">
+                          <p className="deep-body">{item.body}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
           )}
 

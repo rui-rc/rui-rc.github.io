@@ -119,7 +119,9 @@ export function HomeView({ activeAngle, onHoverAngle }) {
             <span className="verify-sep" aria-hidden="true">/</span>
             <span>法考 A 证</span>
             <span className="verify-sep" aria-hidden="true">/</span>
-            <span>挑战杯国二</span>
+            <span>十四五国重点课题</span>
+            <span className="verify-sep" aria-hidden="true">/</span>
+            <span>×2 国家级项目负责人</span>
           </div>
           <div className="verify-links">
             <a href="#/about" className="btn-ghost">

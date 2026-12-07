@@ -731,32 +731,49 @@ a {
 }
 
 .cred-row {
-  padding-block: 16px;
+  padding-block: 18px;
   border-top: 1px solid var(--rule);
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 18px;
   align-items: baseline;
 }
 
-.cred-val {
+.cred-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 900;
-  color: var(--klein);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.cred-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--klein);
+  flex-shrink: 0;
 }
 
 .cred-label {
-  font-size: 15px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
   color: var(--ink);
+  line-height: 1.4;
 }
 
 .cred-note {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--ink-muted);
-  margin-top: 2px;
+  margin-top: 4px;
+  line-height: 1.55;
 }
 
 .contact-strip {
@@ -1037,5 +1054,161 @@ a {
   .page-enter,
   .svg-draw-line {
     animation: none !important;
+  }
+}
+
+/* ==================== OUTCOMES STRIP & PROGRESSIVE DEEP-DIVE ACCORDION ==================== */
+.outcomes-strip {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 32px;
+}
+
+.outcome-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.outcome-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.outcome-value {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.deep-section {
+  margin-bottom: 48px;
+}
+
+.deep-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.deep-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.deep-hint {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--klein);
+}
+
+.deep-list {
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.deep-item {
+  border-bottom: 1px solid var(--rule);
+  transition: background var(--dur-fast) ease;
+}
+
+.deep-item.is-open {
+  background: var(--surface);
+  border-bottom-color: var(--klein);
+}
+
+.deep-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 10px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  transition: padding-left var(--dur-fast) var(--ease-editorial);
+}
+
+.deep-trigger:hover {
+  padding-left: 16px;
+}
+
+.deep-index {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--klein);
+}
+
+.deep-title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.deep-plus {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-align: right;
+  transition: transform 280ms var(--ease-editorial), color var(--dur-fast) ease;
+}
+
+.deep-item.is-open .deep-plus {
+  transform: rotate(45deg);
+  color: var(--klein);
+}
+
+.deep-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 340ms var(--ease-editorial);
+}
+
+.deep-item.is-open .deep-panel {
+  grid-template-rows: 1fr;
+}
+
+.deep-panel-inner {
+  overflow: hidden;
+}
+
+.deep-body {
+  margin: 0;
+  padding: 0 28px 24px 66px;
+  max-width: 74ch;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.82;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 960px) {
+  .outcomes-strip {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .deep-body {
+    padding: 0 12px 22px 12px;
   }
 }
