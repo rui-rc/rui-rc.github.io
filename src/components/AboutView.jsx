@@ -31,7 +31,7 @@ export function AboutView() {
           </div>
 
           <div>
-            <h2 className="about-subhead">核验记录</h2>
+            <h2 className="about-subhead">科研与资质</h2>
             {aboutData.credentials.map((cred) => (
               <div key={cred.label} className="cred-row">
                 <div className="cred-badge tabular">

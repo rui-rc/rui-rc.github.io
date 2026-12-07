@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { archiveWorks } from '../data/archive'
 import { ConceptualBoundaryDiagram } from './EditorialDiagrams'
+import { CapabilityHubMindmap } from './CapabilityHubMindmap'
 
 export function WorkDetailView({ workId }) {
   const index = archiveWorks.findIndex((w) => w.id === workId)
@@ -51,6 +52,13 @@ export function WorkDetailView({ workId }) {
               <div className="diagram-scroll">
                 <ConceptualBoundaryDiagram />
               </div>
+              <figcaption className="diagram-caption">{work.diagramCaption}</figcaption>
+            </figure>
+          )}
+
+          {work.diagramKey === 'mindmap' && (
+            <figure className="diagram-plate">
+              <CapabilityHubMindmap />
               <figcaption className="diagram-caption">{work.diagramCaption}</figcaption>
             </figure>
           )}

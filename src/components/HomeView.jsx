@@ -60,11 +60,6 @@ export function HomeView({ activeAngle, onHoverAngle }) {
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
-
-            <div className="hero-meta-bar reveal-up" style={{ '--delay': '240ms' }}>
-              <span className="hero-disciplines">{siteMeta.disciplines}</span>
-              <span className="mono tabular">{siteMeta.issue} · {siteMeta.updated}</span>
-            </div>
           </div>
 
           <div className="hero-right">
