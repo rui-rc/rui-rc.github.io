@@ -1,8 +1,36 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { archiveWorks, siteMeta } from '../data/archive'
 import { OpticalDialTotem } from './OpticalDialTotem'
 
-export function HomeView() {
+export function HomeView({ activeAngle, onHoverAngle }) {
+  const listRef = useRef(null)
+
+  useEffect(() => {
+    const container = listRef.current
+    if (!container) return undefined
+    const items = container.querySelectorAll('.archive-row')
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach((el) => el.classList.add('is-visible'))
+      return undefined
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' },
+    )
+
+    items.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+
   const scrollToArchive = (e) => {
     e.preventDefault()
     const el = document.getElementById('selected-archive')
@@ -10,17 +38,19 @@ export function HomeView() {
   }
 
   return (
-    <main>
+    <main className="page-enter">
       <section className="hero-stage">
         <div className="container hero-inner">
           <div className="hero-left">
-            <h1 className="hero-title">
+            <h1 className="hero-title reveal-up" style={{ '--delay': '0ms' }}>
               {siteMeta.owner}
               <span className="hero-title-en">{siteMeta.ownerEn}</span>
             </h1>
-            <p className="hero-tagline">{siteMeta.tagline}</p>
+            <p className="hero-tagline reveal-up" style={{ '--delay': '90ms' }}>
+              {siteMeta.tagline}
+            </p>
 
-            <div className="hero-actions">
+            <div className="hero-actions reveal-up" style={{ '--delay': '170ms' }}>
               <a href="#selected-archive" onClick={scrollToArchive} className="btn-primary">
                 <span>进入档案</span>
                 <span aria-hidden="true">↓</span>
@@ -31,14 +61,14 @@ export function HomeView() {
               </a>
             </div>
 
-            <div className="hero-meta-bar">
+            <div className="hero-meta-bar reveal-up" style={{ '--delay': '240ms' }}>
               <span className="hero-disciplines">{siteMeta.disciplines}</span>
               <span className="mono tabular">{siteMeta.issue} · {siteMeta.updated}</span>
             </div>
           </div>
 
           <div className="hero-right">
-            <OpticalDialTotem />
+            <OpticalDialTotem activeAngle={activeAngle} />
           </div>
         </div>
       </section>
@@ -47,12 +77,23 @@ export function HomeView() {
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">档案目录</h2>
-            <span className="section-meta tabular">01 — 04</span>
+            <span className="section-meta tabular">01 — 05</span>
           </div>
 
-          <div className="archive-list">
-            {archiveWorks.map((work) => (
-              <a key={work.id} href={`#/work/${work.id}`} className="archive-row">
+          <div
+            className="archive-list"
+            ref={listRef}
+            onMouseLeave={() => onHoverAngle(0)}
+          >
+            {archiveWorks.map((work, idx) => (
+              <a
+                key={work.id}
+                href={`#/work/${work.id}`}
+                className="archive-row"
+                style={{ '--stagger': `${idx * 65}ms` }}
+                onMouseEnter={() => onHoverAngle(work.dialAngle)}
+                onFocus={() => onHoverAngle(work.dialAngle)}
+              >
                 <span className="archive-no tabular">{work.no}</span>
                 <div className="archive-title-group">
                   <span className="archive-title">{work.title}</span>

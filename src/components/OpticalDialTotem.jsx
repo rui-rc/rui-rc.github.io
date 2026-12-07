@@ -4,12 +4,21 @@ import React, { useEffect, useRef } from 'react'
  * Personal Symbolism (B x C Fusion):
  * Swiss Precision Calibration Dial + Op-Art Kinetic Moire Rings
  * sliced diagonally by a luminous Klein-Blue optical refraction rift.
- * Pure vector geometry — crisp at any resolution, interactive with cursor & scroll.
+ * Supports:
+ * - Cursor-tracking damped counter-rotation
+ * - Scroll-depth rotation
+ * - Linked dial angle offset when hovering archive rows (01-05)
+ * - Subtle optical shimmer along the Klein-Blue rift
  */
-export function OpticalDialTotem() {
+export function OpticalDialTotem({ activeAngle = 0 }) {
   const outerRef = useRef(null)
   const innerRef = useRef(null)
   const riftRef = useRef(null)
+  const angleRef = useRef(activeAngle)
+
+  useEffect(() => {
+    angleRef.current = activeAngle
+  }, [activeAngle])
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -19,24 +28,36 @@ export function OpticalDialTotem() {
     let targetY = 0
     let curX = 0
     let curY = 0
+    let curAngle = 0
     let scrollDeg = 0
     let rafId = 0
 
     const animate = () => {
       curX += (targetX - curX) * 0.08
       curY += (targetY - curY) * 0.08
+      curAngle += (angleRef.current - curAngle) * 0.09
 
       if (outerRef.current) {
-        outerRef.current.style.transform = `rotate(${(curX * 10 + scrollDeg * 0.14).toFixed(2)}deg)`
+        const outerDeg = curX * 12 + scrollDeg * 0.16 + curAngle * 0.45
+        outerRef.current.style.transform = `rotate(${outerDeg.toFixed(2)}deg)`
       }
       if (innerRef.current) {
-        innerRef.current.style.transform = `rotate(${(-curY * 14 - scrollDeg * 0.22).toFixed(2)}deg)`
+        const innerDeg = -curY * 16 - scrollDeg * 0.24 - curAngle * 0.85
+        innerRef.current.style.transform = `rotate(${innerDeg.toFixed(2)}deg)`
       }
       if (riftRef.current) {
-        riftRef.current.style.transform = `translate(${(curX * 4).toFixed(1)}px, ${(curY * -4).toFixed(1)}px)`
+        const tx = curX * 5
+        const ty = curY * -5
+        const tilt = curX * 2.5
+        riftRef.current.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${tilt.toFixed(2)}deg)`
       }
 
-      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+      const settled =
+        Math.abs(targetX - curX) < 0.002 &&
+        Math.abs(targetY - curY) < 0.002 &&
+        Math.abs(angleRef.current - curAngle) < 0.05
+
+      if (!settled) {
         rafId = window.requestAnimationFrame(animate)
       } else {
         rafId = 0
@@ -54,10 +75,11 @@ export function OpticalDialTotem() {
     }
 
     const onScroll = () => {
-      scrollDeg = Math.min(window.scrollY, 900)
+      scrollDeg = Math.min(window.scrollY, 960)
       kick()
     }
 
+    kick()
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     window.addEventListener('scroll', onScroll, { passive: true })
 
@@ -66,9 +88,8 @@ export function OpticalDialTotem() {
       window.removeEventListener('scroll', onScroll)
       if (rafId) window.cancelAnimationFrame(rafId)
     }
-  }, [])
+  }, [activeAngle])
 
-  // Generate 22 high-contrast Op-Art concentric moire rings (r = 76 to 236)
   const moireRings = []
   for (let i = 0; i < 22; i += 1) {
     const r = 78 + i * 7.4
@@ -89,7 +110,6 @@ export function OpticalDialTotem() {
     )
   }
 
-  // Generate 72 precision Swiss calibration ticks around r = 148..162
   const ticks = []
   for (let deg = 0; deg < 360; deg += 5) {
     const rad = (deg * Math.PI) / 180
@@ -114,14 +134,13 @@ export function OpticalDialTotem() {
   }
 
   return (
-    <div className="totem-stage" aria-hidden="true">
+    <div className="totem-stage reveal-totem" aria-hidden="true">
       <svg
         viewBox="0 0 520 520"
         className="totem-svg"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          {/* Crisp optical glow strictly for the Klein-Blue refraction rift */}
           <filter id="optical-rift-glow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="7" result="blur1" />
             <feGaussianBlur stdDeviation="2.2" result="blur2" />
@@ -149,10 +168,8 @@ export function OpticalDialTotem() {
           </linearGradient>
         </defs>
 
-        {/* Layer 1: Outer kinetic Op-Art Moire field + heavy Swiss structural arcs */}
-        <g ref={outerRef} style={{ transformOrigin: '260px 260px' }}>
+        <g ref={outerRef} className="totem-layer-outer" style={{ transformOrigin: '260px 260px' }}>
           {moireRings}
-          {/* Asymmetric heavy Bauhaus outer arcs */}
           <path
             d="M 260 22 A 238 238 0 0 1 498 260"
             fill="none"
@@ -167,11 +184,9 @@ export function OpticalDialTotem() {
           />
         </g>
 
-        {/* Layer 2: Inner Swiss Precision Dial (counter-rotating) */}
-        <g ref={innerRef} style={{ transformOrigin: '260px 260px' }}>
+        <g ref={innerRef} className="totem-layer-inner" style={{ transformOrigin: '260px 260px' }}>
           <circle cx="260" cy="260" r="168" fill="#FAFAFA" fillOpacity="0.72" />
           {ticks}
-          {/* Bold architectural inner quadrants */}
           <path
             d="M 260 116 A 144 144 0 0 0 116 260"
             fill="none"
@@ -189,9 +204,7 @@ export function OpticalDialTotem() {
           <circle cx="260" cy="260" r="24" fill="#FAFAFA" />
         </g>
 
-        {/* Layer 3: Diagonal Clean White Optical Cut + Luminous Klein-Blue Refraction Rift */}
-        <g ref={riftRef}>
-          {/* Crisp white negative-space channel slicing the monochrome field */}
+        <g ref={riftRef} className="totem-rift-group" style={{ transformOrigin: '260px 260px' }}>
           <line
             x1="44"
             y1="476"
@@ -202,7 +215,6 @@ export function OpticalDialTotem() {
             strokeLinecap="round"
             opacity="0.92"
           />
-          {/* Electric Klein-Blue luminous optical rift */}
           <line
             x1="34"
             y1="486"
@@ -212,8 +224,8 @@ export function OpticalDialTotem() {
             strokeWidth="9"
             strokeLinecap="round"
             filter="url(#optical-rift-glow)"
+            className="totem-rift-pulse"
           />
-          {/* Razor-sharp white optical core */}
           <line
             x1="64"
             y1="456"
@@ -223,7 +235,6 @@ export function OpticalDialTotem() {
             strokeWidth="2.6"
             strokeLinecap="round"
           />
-          {/* Precision stepped refraction notches (homage to C's rift + B's dial) */}
           <rect
             x="253"
             y="253"

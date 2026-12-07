@@ -1,7 +1,7 @@
 import React from 'react'
 import { siteMeta } from '../data/archive'
 
-export function TopBar({ route }) {
+export function TopBar({ route, dialAngle = 0 }) {
   const isHome = route.page === 'home' || route.page === 'work'
   const isAbout = route.page === 'about'
 
@@ -12,6 +12,7 @@ export function TopBar({ route }) {
           <svg
             viewBox="0 0 64 64"
             className="brand-mark"
+            style={{ transform: `rotate(${dialAngle * 0.6}deg)` }}
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
           >

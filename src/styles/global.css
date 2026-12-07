@@ -104,6 +104,7 @@ a {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
+  transition: transform 520ms var(--ease-editorial);
 }
 
 .masthead-brand-cn {
@@ -930,5 +931,116 @@ a {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==================== MOTION CHOREOGRAPHY (TACTILE & RESTRAINED) ==================== */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    clip-path: inset(0 0 12% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes revealTotem {
+  from {
+    opacity: 0;
+    transform: scale(0.94) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes riftPulse {
+  0%, 100% {
+    opacity: 0.92;
+    stroke-width: 9;
+  }
+  50% {
+    opacity: 1;
+    stroke-width: 10.6;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes svgLineDraw {
+  from {
+    stroke-dashoffset: 140;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.page-enter {
+  animation: pageEnter 420ms var(--ease-editorial) both;
+}
+
+.reveal-up {
+  animation: revealUp 640ms var(--ease-editorial) var(--delay, 0ms) both;
+}
+
+.reveal-totem {
+  animation: revealTotem 820ms var(--ease-editorial) 80ms both;
+}
+
+.totem-rift-pulse {
+  animation: riftPulse 3.8s ease-in-out infinite;
+}
+
+.archive-row {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.archive-row.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 540ms var(--ease-editorial) var(--stagger, 0ms),
+    transform 540ms var(--ease-editorial) var(--stagger, 0ms),
+    background var(--dur-fast) ease,
+    padding-left var(--dur-med) var(--ease-editorial),
+    border-color var(--dur-fast) ease;
+}
+
+.svg-draw-line {
+  stroke-dasharray: 140;
+  animation: svgLineDraw 880ms var(--ease-editorial) 180ms both;
+}
+
+.svg-draw-delay {
+  animation-delay: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-row {
+    opacity: 1;
+    transform: none;
+  }
+  .totem-rift-pulse,
+  .reveal-up,
+  .reveal-totem,
+  .page-enter,
+  .svg-draw-line {
+    animation: none !important;
   }
 }

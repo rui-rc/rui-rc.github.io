@@ -3,7 +3,7 @@ import { aboutData, siteMeta } from '../data/archive'
 
 export function AboutView() {
   return (
-    <main>
+    <main className="page-enter">
       <section className="about-hero">
         <div className="container">
           <a href="#/" className="back-link">

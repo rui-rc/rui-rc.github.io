@@ -18,10 +18,12 @@ function parseHash() {
 
 export default function App() {
   const [route, setRoute] = useState(parseHash)
+  const [activeAngle, setActiveAngle] = useState(0)
 
   useEffect(() => {
     const onHashChange = () => {
       setRoute(parseHash())
+      setActiveAngle(0)
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
     window.addEventListener('hashchange', onHashChange)
@@ -30,10 +32,14 @@ export default function App() {
 
   return (
     <>
-      <TopBar route={route} />
+      <TopBar route={route} dialAngle={activeAngle} />
 
-      {route.page === 'home' && <HomeView />}
-      {route.page === 'work' && <WorkDetailView workId={route.workId} />}
+      {route.page === 'home' && (
+        <HomeView activeAngle={activeAngle} onHoverAngle={setActiveAngle} />
+      )}
+      {route.page === 'work' && (
+        <WorkDetailView key={route.workId} workId={route.workId} />
+      )}
       {route.page === 'about' && <AboutView />}
 
       <footer className="colophon">

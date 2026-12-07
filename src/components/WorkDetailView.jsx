@@ -1,6 +1,6 @@
 import React from 'react'
 import { archiveWorks } from '../data/archive'
-import { BenchmarkDiagram, CyberbullyingDiagram } from './EditorialDiagrams'
+import { ConceptualBoundaryDiagram } from './EditorialDiagrams'
 
 export function WorkDetailView({ workId }) {
   const index = archiveWorks.findIndex((w) => w.id === workId)
@@ -9,12 +9,12 @@ export function WorkDetailView({ workId }) {
   const next = index >= 0 && index < archiveWorks.length - 1 ? archiveWorks[index + 1] : null
 
   return (
-    <main>
+    <main className="page-enter">
       <section className="dossier-header">
         <div className="container">
           <a href="#/" className="back-link">
             <span aria-hidden="true">←</span>
-            <span>返回精选档案目录</span>
+            <span>返回档案目录</span>
           </a>
 
           <div className="dossier-meta-line tabular">
@@ -30,19 +30,10 @@ export function WorkDetailView({ workId }) {
 
       <section className="dossier-body">
         <div className="container">
-          {work.diagramKey === 'cyberbullying' && (
-            <figure className="diagram-plate" style={{ margin: '0 0 48px' }}>
+          {work.diagramKey === 'boundary' && (
+            <figure className="diagram-plate">
               <div className="diagram-scroll">
-                <CyberbullyingDiagram />
-              </div>
-              <figcaption className="diagram-caption">{work.diagramCaption}</figcaption>
-            </figure>
-          )}
-
-          {work.diagramKey === 'benchmark' && (
-            <figure className="diagram-plate" style={{ margin: '0 0 48px' }}>
-              <div className="diagram-scroll">
-                <BenchmarkDiagram />
+                <ConceptualBoundaryDiagram />
               </div>
               <figcaption className="diagram-caption">{work.diagramCaption}</figcaption>
             </figure>
@@ -50,8 +41,12 @@ export function WorkDetailView({ workId }) {
 
           {work.pillars && (
             <div className="pillars-grid">
-              {work.pillars.map((p) => (
-                <article key={p.step} className="pillar-cell">
+              {work.pillars.map((p, idx) => (
+                <article
+                  key={p.step}
+                  className="pillar-cell reveal-up"
+                  style={{ '--delay': `${idx * 80}ms` }}
+                >
                   <div className="pillar-step">{p.step}</div>
                   <h2 className="pillar-heading">{p.heading}</h2>
                   <p className="pillar-detail">{p.detail}</p>
