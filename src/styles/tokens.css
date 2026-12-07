@@ -1,0 +1,41 @@
+/* Archival Editorial Light & Shadow Design Tokens */
+:root {
+  /* Surfaces */
+  --paper: #F5F2EA;
+  --paper-elevated: #FAF8F3;
+  --paper-tint: #EDE8DC;
+  --paper-hover: #ECE6D8;
+
+  /* Ink */
+  --ink: #151513;
+  --ink-secondary: #4D4A43;
+  --ink-muted: #767168;
+
+  /* Hairlines & Rules */
+  --rule: rgba(21, 21, 19, 0.14);
+  --rule-strong: rgba(21, 21, 19, 0.28);
+
+  /* Editorial Accents */
+  --cobalt: #1D428A;
+  --cobalt-soft: rgba(29, 66, 138, 0.08);
+  --amber: #9E472A;
+  --amber-soft: rgba(158, 71, 42, 0.08);
+
+  /* Typography */
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
+  --font-display-en: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 720ms;
+}
