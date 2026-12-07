@@ -1007,16 +1007,11 @@ a {
 }
 
 .archive-row {
-  opacity: 0;
-  transform: translateY(14px);
+  animation: revealUp 540ms var(--ease-editorial) var(--stagger, 0ms) both;
 }
 
 .archive-row.is-visible {
-  opacity: 1;
-  transform: translateY(0);
   transition:
-    opacity 540ms var(--ease-editorial) var(--stagger, 0ms),
-    transform 540ms var(--ease-editorial) var(--stagger, 0ms),
     background var(--dur-fast) ease,
     padding-left var(--dur-med) var(--ease-editorial),
     border-color var(--dur-fast) ease;
