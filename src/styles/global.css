@@ -434,6 +434,10 @@ a {
   gap: 20px 32px;
 }
 
+.verify-inner-compact {
+  justify-content: flex-end;
+}
+
 .verify-facts {
   display: flex;
   flex-wrap: wrap;

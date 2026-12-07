@@ -113,16 +113,7 @@ export function HomeView({ activeAngle, onHoverAngle }) {
       </section>
 
       <section className="verify-strip">
-        <div className="container verify-inner">
-          <div className="verify-facts">
-            <span>{siteMeta.affiliation}</span>
-            <span className="verify-sep" aria-hidden="true">/</span>
-            <span>法考 A 证</span>
-            <span className="verify-sep" aria-hidden="true">/</span>
-            <span>十四五国重点课题</span>
-            <span className="verify-sep" aria-hidden="true">/</span>
-            <span>×2 国家级项目负责人</span>
-          </div>
+        <div className="container verify-inner verify-inner-compact">
           <div className="verify-links">
             <a href="#/about" className="btn-ghost">
               关于与履历 →
