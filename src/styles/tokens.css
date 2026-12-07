@@ -1,25 +1,23 @@
-/* Archival Editorial Light & Shadow Design Tokens */
+/* Dark Obsidian Light & Shadow Editorial Archive Tokens */
 :root {
   /* Surfaces */
-  --paper: #F5F2EA;
-  --paper-elevated: #FAF8F3;
-  --paper-tint: #EDE8DC;
-  --paper-hover: #ECE6D8;
+  --obsidian: #0B0B0C;
+  --obsidian-elevated: #111113;
+  --obsidian-hover: #161619;
 
   /* Ink */
-  --ink: #151513;
-  --ink-secondary: #4D4A43;
-  --ink-muted: #767168;
+  --ivory: #F2EEE7;
+  --ivory-secondary: #B4AEA3;
+  --ivory-muted: #767168;
 
-  /* Hairlines & Rules */
-  --rule: rgba(21, 21, 19, 0.14);
-  --rule-strong: rgba(21, 21, 19, 0.28);
+  /* Hairlines */
+  --rule: rgba(242, 238, 231, 0.12);
+  --rule-strong: rgba(242, 238, 231, 0.24);
 
-  /* Editorial Accents */
-  --cobalt: #1D428A;
-  --cobalt-soft: rgba(29, 66, 138, 0.08);
-  --amber: #9E472A;
-  --amber-soft: rgba(158, 71, 42, 0.08);
+  /* Optical Amber Accent (1 focal color only) */
+  --amber: #D49B54;
+  --amber-soft: rgba(212, 155, 84, 0.12);
+  --amber-glow: rgba(212, 155, 84, 0.07);
 
   /* Typography */
   --font-serif: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
@@ -27,15 +25,12 @@
   --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Layout & Spacing */
+  /* Layout */
   --container-max: 1240px;
-  --gutter: clamp(20px, 4vw, 56px);
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  --gutter: clamp(20px, 4.2vw, 56px);
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 180ms;
   --dur-med: 420ms;
-  --dur-slow: 720ms;
 }

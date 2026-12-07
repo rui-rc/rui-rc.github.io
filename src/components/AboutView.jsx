@@ -10,7 +10,7 @@ export function AboutView() {
             <span aria-hidden="true">←</span>
             <span>返回首页</span>
           </a>
-          <h1 className="about-title">关于陈天锐</h1>
+          <h1 className="about-title">关于</h1>
           <p className="about-lead">{aboutData.lead}</p>
         </div>
       </section>
@@ -18,7 +18,7 @@ export function AboutView() {
       <section>
         <div className="container about-split">
           <div>
-            <h2 className="about-subhead">教育路径</h2>
+            <h2 className="about-subhead">教育</h2>
             {aboutData.education.map((item) => (
               <div key={item.school} className="edu-item">
                 <div className="edu-period tabular">{item.period}</div>
@@ -31,7 +31,7 @@ export function AboutView() {
           </div>
 
           <div>
-            <h2 className="about-subhead">可核验资质与成果</h2>
+            <h2 className="about-subhead">核验记录</h2>
             {aboutData.credentials.map((cred) => (
               <div key={cred.label} className="cred-row">
                 <div className="cred-val tabular">{cred.value}</div>
@@ -60,14 +60,11 @@ export function AboutView() {
 
       <section>
         <div className="container contact-strip">
-          <div>
-            <div className="note-label">公开联络与代码仓库</div>
-            <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem' }}>
-              通过 GitHub 查看近期开源项目，或直接查阅完整履历 PDF。
-            </div>
+          <div className="mono" style={{ fontSize: '13px', color: 'var(--ivory-secondary)' }}>
+            GITHUB &amp; CURRICULUM VITAE
           </div>
 
-          <div className="interlude-links" style={{ marginTop: 0 }}>
+          <div className="verify-links">
             <a
               href={siteMeta.github}
               target="_blank"
@@ -77,7 +74,7 @@ export function AboutView() {
               {siteMeta.githubHandle} ↗
             </a>
             <a href={siteMeta.cvPath} target="_blank" rel="noreferrer" className="btn-ghost">
-              下载履历 CV PDF ↗
+              CV PDF ↗
             </a>
           </div>
         </div>
