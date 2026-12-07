@@ -1,32 +1,32 @@
-/* Dark Obsidian Light & Shadow Editorial Archive Tokens */
+/* Luminous Gallery White + Bold Swiss-Optical Editorial Tokens */
 :root {
   /* Surfaces */
-  --obsidian: #0B0B0C;
-  --obsidian-elevated: #111113;
-  --obsidian-hover: #161619;
+  --canvas: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-tint: #F2F3F5;
+  --surface-hover: #F0F2F7;
 
   /* Ink */
-  --ivory: #F2EEE7;
-  --ivory-secondary: #B4AEA3;
-  --ivory-muted: #767168;
+  --ink: #0D0E10;
+  --ink-secondary: #484C54;
+  --ink-muted: #767B85;
 
   /* Hairlines */
-  --rule: rgba(242, 238, 231, 0.12);
-  --rule-strong: rgba(242, 238, 231, 0.24);
+  --rule: rgba(13, 14, 16, 0.14);
+  --rule-strong: #0D0E10;
 
-  /* Optical Amber Accent (1 focal color only) */
-  --amber: #D49B54;
-  --amber-soft: rgba(212, 155, 84, 0.12);
-  --amber-glow: rgba(212, 155, 84, 0.07);
+  /* Signature Optical Klein Blue (1 high-contrast accent) */
+  --klein: #0038FF;
+  --klein-soft: rgba(0, 56, 255, 0.07);
+  --vermilion: #D9381E;
 
-  /* Typography */
-  --font-serif: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
-  --font-display-en: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  /* Typography (Commanding Heavy Bold Architectural Sans + Mono) */
+  --font-display: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-sans: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Layout */
-  --container-max: 1240px;
+  --container-max: 1260px;
   --gutter: clamp(20px, 4.2vw, 56px);
 
   /* Motion */

@@ -9,6 +9,42 @@ export function TopBar({ route }) {
     <header className="masthead">
       <div className="container masthead-inner">
         <a href="#/" className="masthead-brand" aria-label="返回首页">
+          <svg
+            viewBox="0 0 64 64"
+            className="brand-mark"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="32"
+              cy="32"
+              r="24"
+              fill="none"
+              stroke="#0D0E10"
+              strokeWidth="4.5"
+              strokeDasharray="100 24"
+              transform="rotate(-35 32 32)"
+            />
+            <circle
+              cx="32"
+              cy="32"
+              r="14"
+              fill="none"
+              stroke="#0D0E10"
+              strokeWidth="2.5"
+              strokeDasharray="58 18"
+              transform="rotate(20 32 32)"
+            />
+            <line
+              x1="10"
+              y1="54"
+              x2="54"
+              y2="10"
+              stroke="#0038FF"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+          </svg>
           <span className="masthead-brand-cn">{siteMeta.owner}</span>
           <span className="masthead-brand-en">{siteMeta.ownerEn}</span>
         </a>

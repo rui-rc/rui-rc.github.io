@@ -1,42 +1,8 @@
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
 import { archiveWorks, siteMeta } from '../data/archive'
-import heroObsidianImg from '../assets/hero-obsidian-prism.jpg'
+import { OpticalDialTotem } from './OpticalDialTotem'
 
 export function HomeView() {
-  const stageRef = useRef(null)
-  const imgRef = useRef(null)
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (media.matches) return undefined
-
-    let rafId = 0
-    const onScroll = () => {
-      if (rafId) return
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0
-        if (!imgRef.current) return
-        const y = Math.min(window.scrollY * 0.08, 34)
-        imgRef.current.style.setProperty('--parallax-y', `${y.toFixed(1)}px`)
-      })
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (rafId) window.cancelAnimationFrame(rafId)
-    }
-  }, [])
-
-  const handlePointerMove = (e) => {
-    if (!stageRef.current) return
-    const rect = stageRef.current.getBoundingClientRect()
-    const x = ((e.clientX - rect.left) / rect.width) * 100
-    const y = ((e.clientY - rect.top) / rect.height) * 100
-    stageRef.current.style.setProperty('--mx', `${x.toFixed(1)}%`)
-    stageRef.current.style.setProperty('--my', `${y.toFixed(1)}%`)
-  }
-
   const scrollToArchive = (e) => {
     e.preventDefault()
     const el = document.getElementById('selected-archive')
@@ -45,25 +11,15 @@ export function HomeView() {
 
   return (
     <main>
-      <section className="hero-stage" ref={stageRef} onPointerMove={handlePointerMove}>
-        <div className="hero-optical-bg" aria-hidden="true">
-          <img
-            ref={imgRef}
-            src={heroObsidianImg}
-            alt=""
-            className="hero-optical-img"
-          />
-          <div className="hero-optical-scrim" />
-          <div className="hero-cursor-light" />
-        </div>
-
-        <div className="container hero-content">
-          <div className="hero-headline-block">
+      <section className="hero-stage">
+        <div className="container hero-inner">
+          <div className="hero-left">
             <h1 className="hero-title">
-              <span>{siteMeta.owner}</span>
+              {siteMeta.owner}
               <span className="hero-title-en">{siteMeta.ownerEn}</span>
             </h1>
             <p className="hero-tagline">{siteMeta.tagline}</p>
+
             <div className="hero-actions">
               <a href="#selected-archive" onClick={scrollToArchive} className="btn-primary">
                 <span>进入档案</span>
@@ -74,11 +30,15 @@ export function HomeView() {
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
+
+            <div className="hero-meta-bar">
+              <span className="hero-disciplines">{siteMeta.disciplines}</span>
+              <span className="mono tabular">{siteMeta.issue} · {siteMeta.updated}</span>
+            </div>
           </div>
 
-          <div className="hero-footer-bar">
-            <span className="hero-disciplines">{siteMeta.disciplines}</span>
-            <span className="mono tabular">{siteMeta.issue} · {siteMeta.updated}</span>
+          <div className="hero-right">
+            <OpticalDialTotem />
           </div>
         </div>
       </section>
